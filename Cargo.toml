@@ -1,0 +1,7 @@
+[package]
+name = "coddyy"
+version = "0.1.0"
+edition = "2021"
+description = "A free, local CLI coding assistant"
+
+[dependencies]

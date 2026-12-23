@@ -1,23 +1,34 @@
 # Coddyy
 
-Coddyy is a free, local CLI coding assistant.
+Coddyy is a free, local CLI coding assistant written in Rust.
 
 ## Status
 
-This repository contains an early Python scaffold. The CLI commands are placeholders and do not modify files or execute commands yet.
+Coddyy currently provides exact single-occurrence file edits, local command execution without a shell, and a Cargo test shortcut. Natural-language planning and LLM integrations are not implemented.
 
 ## Requirements
 
-- Python 3.10 or newer
+- A recent stable Rust toolchain
+- No third-party crates
 
-## Run the CLI
+## Build
 
 ```bash
-python -m coddyy --help
+cargo build
 ```
+
+## Usage
+
+```bash
+cargo run -- edit path/to/file.txt --find "old text" --replace "new text"
+cargo run -- run -- rustc --version
+cargo run -- test
+```
+
+The `edit` command refuses to write unless `--find` occurs exactly once in the file. The `run` command executes the given executable directly and does not use a shell.
 
 ## Run tests
 
 ```bash
-python -m unittest discover -s tests -v
+cargo test
 ```
